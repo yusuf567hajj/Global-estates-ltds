@@ -1,0 +1,2298 @@
+BUILD GLOBAL ESTATES — COMPLETE PRODUCTION-READY GLOBAL PROPERTY MARKETPLACE
+
+Build and deploy a complete, production-ready web application called Global Estates.
+
+1. PRODUCT IDENTITY
+
+App name: Global Estates
+Tagline: Find Your Place in the World.
+
+Global Estates is a global property marketplace where users can:
+
+- Rent houses and apartments
+- Book vacation stays
+- Book outings and experiences
+- Buy and sell land
+- Buy properties
+- List properties as owners/agents
+- Receive booking requests and enquiries
+- Manage properties from an owner dashboard
+- Promote listings
+- Subscribe to agent plans
+- Receive earnings from bookings
+- Track leads, enquiries, views and revenue
+- Use AI to generate and improve property descriptions
+- Make secure online payments
+- Receive booking confirmations
+- Leave reviews after completed stays
+
+The application must be a real functional application, not a static mockup.
+
+Do not stop at UI design.
+
+Every important button, form, search function, payment flow, database operation and dashboard action must be connected to working backend functionality.
+
+---
+
+2. CORE BUSINESS MODEL
+
+Global Estates should generate revenue through multiple channels.
+
+A. Featured Listings
+
+Allow property owners/agents to promote listings.
+
+Default plans:
+
+Plan| Price| Duration
+Featured| KSh 500| 14 days
+Premium| KSh 1,000| 30 days
+Top Placement| KSh 2,500| 30 days
+
+These prices must NOT be hardcoded permanently.
+
+Administrators must be able to change:
+
+- Price
+- Duration
+- Active/inactive status
+- Promotion limits
+
+from the admin dashboard.
+
+---
+
+3. AGENT / OWNER SUBSCRIPTIONS
+
+Create subscription plans:
+
+Free
+
+- KSh 0
+- 1 active listing
+- Basic dashboard
+- Basic enquiries
+
+Basic
+
+- KSh 2,000/month
+- Up to 10 listings
+- 1 featured listing
+- Analytics
+
+Pro
+
+- KSh 5,000/month
+- Up to 50 listings
+- Up to 5 featured listings
+- Advanced analytics
+- Lead management
+
+Agency
+
+- KSh 10,000/month
+- Up to 200 listings
+- Up to 20 featured listings
+- Advanced analytics
+- Agency management tools
+- Priority placement
+
+All plans must be configurable by administrators.
+
+---
+
+4. BOOKING COMMISSION
+
+Global Estates charges commission on:
+
+- Vacation bookings
+- Outing/experience bookings
+
+Default commission:
+
+10%
+
+Example:
+
+Booking = KSh 10,000
+
+Global Estates = KSh 1,000
+Host = KSh 9,000
+
+The 10% commission must be configurable by administrators.
+
+The commission must be calculated on the server.
+
+Never trust commission values sent by the browser.
+
+---
+
+5. LEAD / REFERRAL REVENUE
+
+For:
+
+- Land enquiries
+- Property purchase enquiries
+- Seller leads
+- Buyer referrals
+- Agent referrals
+
+Allow administrators to record referral fees.
+
+Database should support:
+
+- Lead ID
+- Property
+- Owner/agent
+- Customer
+- Referral amount
+- Currency
+- Status
+- Notes
+- Created date
+- Paid date
+
+Statuses:
+
+- Pending
+- Confirmed
+- Paid
+- Cancelled
+
+---
+
+6. USER TYPES
+
+Create a proper role system.
+
+Guest
+
+Can:
+
+- Browse properties
+- Search
+- Filter
+- View property details
+- View land
+- View vacation stays
+- View outings
+- Register/login
+
+Customer
+
+Can:
+
+- Save properties
+- Book stays
+- Request outings
+- Contact owners
+- Submit enquiries
+- View bookings
+- View payment history
+- Leave reviews
+- Manage profile
+
+Owner
+
+Can:
+
+- Create listings
+- Edit listings
+- Upload photos
+- Manage bookings
+- Manage enquiries
+- Promote listings
+- View earnings
+- View analytics
+- Manage availability
+
+Agent
+
+Can:
+
+- Manage multiple properties
+- Manage leads
+- Manage subscriptions
+- Promote properties
+- View analytics
+- Manage clients
+
+Admin
+
+Can manage the entire platform.
+
+---
+
+7. HOMEPAGE
+
+Create a premium modern homepage.
+
+Design:
+
+- Dark luxury theme
+- Emerald green accents
+- Gold accents
+- Large property imagery
+- Modern cards
+- Smooth animations
+- Responsive layout
+
+Colors:
+
+Background: #0A0F0D
+Surface: #141B18
+Secondary Surface: #1C1C1C
+Emerald: #10B981
+Gold: #D4AF37
+Text: #F9FAFB
+Muted: #9CA3AF
+Border: #2B2B2B
+
+Typography:
+
+- Inter for normal text
+- Elegant serif font for major headings
+
+Hero heading:
+
+Find Your Place in the World.
+
+Subheading:
+
+Discover homes, vacation stays, experiences and land opportunities across the world.
+
+Hero search should include:
+
+- Location
+- Country
+- Category
+- Check-in
+- Check-out
+- Guests
+
+Categories:
+
+- Rent
+- Vacation
+- Outings
+- Land
+- Buy Property
+
+---
+
+8. GLOBAL SEARCH
+
+Implement real database search.
+
+Search should support:
+
+- Location
+- Country
+- City
+- Property type
+- Category
+- Price range
+- Bedrooms
+- Bathrooms
+- Guests
+- Amenities
+- Listing plan
+- Availability
+
+Search must query the database.
+
+Do NOT display fake results when real database results are available.
+
+Support URL query parameters such as:
+
+/search?category=Rent&location=Nairobi
+
+---
+
+9. PROPERTY FEED
+
+Create a real property marketplace feed.
+
+Cards should show:
+
+- Main image
+- Property title
+- Location
+- Country
+- Price
+- Currency
+- Category
+- Bedrooms
+- Bathrooms
+- Guests
+- Featured badge
+- Premium badge
+- Top Placement badge
+- Rating
+- Favourite button
+
+Allow:
+
+- Grid view
+- List view
+- Sorting
+- Filtering
+
+Sorting:
+
+- Newest
+- Price low to high
+- Price high to low
+- Most viewed
+- Most popular
+- Featured first
+
+---
+
+10. FEATURED PROPERTY SYSTEM
+
+Featured properties should receive prominent placement.
+
+Ranking logic:
+
+1. Top Placement
+2. Premium
+3. Featured
+4. Normal listings
+
+Only active promotions should affect ranking.
+
+Automatically expire promotions when their end date passes.
+
+Never permanently change the property simply because it was promoted.
+
+---
+
+11. PROPERTY DETAILS PAGE
+
+Every property needs a complete detail page.
+
+Include:
+
+- Image gallery
+- Full-screen image viewer
+- Property title
+- Location
+- Country
+- Price
+- Currency
+- Category
+- Property type
+- Bedrooms
+- Bathrooms
+- Guests
+- Size
+- Amenities
+- Description
+- Host information
+- Reviews
+- Rating
+- Availability
+- Map
+- Contact host
+- Save property
+- Share property
+- Book Now
+
+For land:
+
+Show:
+
+- Plot size
+- Location
+- Asking price
+- Tenure information
+- Title/deed information if supplied
+- Road access
+- Utilities
+- Coordinates
+- Plot boundary map
+- Seller/agent contact
+- Enquiry form
+
+Never invent land ownership or legal information.
+
+---
+
+12. LIST PROPERTY
+
+Create a complete multi-step property listing system.
+
+Steps:
+
+Step 1 — Property type
+
+Options:
+
+- House
+- Apartment
+- Villa
+- Hotel
+- Cottage
+- Land
+- Commercial
+- Office
+- Farm
+- Other
+
+Step 2 — Category
+
+- Rent
+- Vacation
+- Outings
+- Land
+- Buy Property
+
+Step 3 — Basic details
+
+Fields:
+
+- Title
+- Description
+- Country
+- City
+- Location
+- Address
+- Bedrooms
+- Bathrooms
+- Guests
+- Size
+- Size unit
+- Price
+- Currency
+
+Step 4 — Amenities
+
+Examples:
+
+- WiFi
+- Parking
+- Swimming pool
+- Security
+- Kitchen
+- Air conditioning
+- Generator
+- Balcony
+- Garden
+- Gym
+- Furnished
+- Hot water
+
+Step 5 — Photos
+
+Allow:
+
+- Upload photos directly
+- Add image URLs
+- Mix uploaded images and URLs
+- Maximum 12 images
+- JPEG
+- PNG
+- WEBP
+- Maximum 10MB each
+
+Allow:
+
+- Preview
+- Delete
+- Reorder
+- Select cover image
+
+Compress/optimize images where possible.
+
+Step 6 — AI description
+
+Add:
+
+Generate Description with AI
+
+AI should generate a professional description based ONLY on information supplied by the owner.
+
+Never invent:
+
+- Bedrooms
+- Amenities
+- Location
+- Prices
+- Views
+- Facilities
+- Distances
+- Legal information
+
+Allow:
+
+- Short
+- Standard
+- Detailed
+- Improve listing
+- Translate
+
+Step 7 — Preview
+
+Show exactly how the listing will appear.
+
+Step 8 — Publish
+
+When submitted:
+
+- Validate all required fields
+- Save to database
+- Save images
+- Create owner-property relationship
+- Publish listing
+- Make it available in the Global Estates feed
+- Redirect owner to Owner Dashboard
+
+Do not lose the submitted information.
+
+---
+
+13. OWNER DASHBOARD
+
+Create a professional owner dashboard.
+
+Theme:
+
+- #121212
+- #1C1C1C
+- #222222
+- Mint #2EE59D
+- Gold #D4AF37
+- Muted red for warnings
+
+Greeting must be dynamic.
+
+Never hardcode a person's name.
+
+Example:
+
+Welcome back, [registered user's name].
+
+If name unavailable:
+
+Use email username.
+
+Dashboard metrics:
+
+- Total Properties
+- Booking Revenue
+- Total Earnings
+- Pending Payments
+- Views
+- Enquiries
+- Bookings
+
+Tabs:
+
+- My Properties
+- Add Property
+- Bookings
+- Inbox
+- Calendar
+- Leads
+- Earnings
+- Analytics
+- Reviews
+- Payments
+- Subscription
+- Settings
+
+---
+
+14. OWNER PROPERTY MANAGEMENT
+
+Every property must show:
+
+- Image
+- Title
+- Location
+- Category
+- Price
+- Status
+- Listing plan
+- Promotion status
+- Views
+- Enquiries
+- Bookings
+- Reviews
+- Created date
+
+Buttons must work:
+
+- View Listing
+- Edit
+- Delete
+- Block Dates
+- Promote
+- Manage
+- Share
+
+Do not create buttons that do nothing.
+
+---
+
+15. EDIT PROPERTY
+
+Owners must be able to edit:
+
+- Title
+- Description
+- Price
+- Images
+- Amenities
+- Location
+- Property details
+- Availability
+
+Changes must update the database.
+
+---
+
+16. PROPERTY DELETION
+
+Delete must:
+
+- Ask for confirmation
+- Prevent accidental deletion
+- Soft-delete where appropriate
+- Remove property from public feed
+- Preserve payment/booking records
+
+---
+
+17. AVAILABILITY CALENDAR
+
+Create a real calendar.
+
+Owners can:
+
+- Block dates
+- Unblock dates
+- View bookings
+- View unavailable dates
+
+Customers cannot book blocked dates.
+
+Prevent overlapping bookings.
+
+---
+
+18. CUSTOMER BOOKING FLOW
+
+Customer selects:
+
+- Check-in
+- Check-out
+- Guests
+
+System validates:
+
+- Dates
+- Availability
+- Guest limit
+- Property status
+
+Calculate:
+
+Number of nights × nightly price
++
+additional fees
+=
+booking total
+
+For vacation/outings:
+
+booking total × commission percentage
+=
+Global Estates commission
+
+Remaining amount:
+
+booking total - commission
+=
+host payout
+
+---
+
+19. PAYMENT SYSTEM
+
+Use the configured secure payment provider.
+
+Prefer:
+
+Stripe
+
+but architect the payment layer so another provider can be added later.
+
+Payment must be:
+
+- Server-side
+- Secure
+- Idempotent
+- Verified by webhook
+- Never based solely on browser confirmation
+
+Support:
+
+- Listing promotions
+- Subscriptions
+- Vacation bookings
+- Outing bookings
+
+Payment statuses:
+
+- Pending
+- Paid
+- Failed
+- Cancelled
+- Refunded
+
+Never expose secret API keys in frontend code.
+
+---
+
+20. STRIPE CHECKOUT
+
+Create server-side checkout sessions.
+
+For promotion:
+
+Metadata:
+
+paymentType=listing_promotion
+propertyId
+promotionPlan
+userId
+
+For subscription:
+
+paymentType=subscription
+planId
+userId
+
+For booking:
+
+paymentType=booking
+bookingId
+propertyId
+userId
+
+Use Stripe webhooks to confirm payment.
+
+Webhook events should include:
+
+- checkout.session.completed
+- payment_intent.payment_failed
+- charge.refunded where applicable
+
+Verify Stripe webhook signatures.
+
+---
+
+21. PAYMENT SUCCESS
+
+Create:
+
+"/payment-success"
+
+Show:
+
+- Payment successful
+- Transaction reference
+- Amount
+- Property
+- Payment type
+- Next action
+
+Buttons:
+
+- View Dashboard
+- View Property
+- View Booking
+
+---
+
+22. PAYMENT FAILED
+
+Create:
+
+"/payment-cancelled"
+
+Show:
+
+- Payment cancelled/failed
+- Reason where available
+- Retry payment
+- Return to dashboard
+
+---
+
+23. SUBSCRIPTION MANAGEMENT
+
+Owners/agents can:
+
+- View current plan
+- Upgrade
+- Downgrade where supported
+- View subscription status
+- View start date
+- View expiry date
+- View listing limit
+- View featured limit
+
+Enforce listing limits server-side.
+
+Do not allow an account to bypass limits through frontend manipulation.
+
+---
+
+24. PROMOTION SYSTEM
+
+Owner selects:
+
+Featured
+
+KSh 500 / 14 days
+
+Premium
+
+KSh 1,000 / 30 days
+
+Top Placement
+
+KSh 2,500 / 30 days
+
+Show:
+
+- Price
+- Duration
+- Benefits
+- Payment button
+
+After successful payment:
+
+- Create promotion
+- Set start date
+- Set expiry
+- Update listing visibility
+- Record payment
+- Display active promotion
+
+---
+
+25. BOOKING MANAGEMENT
+
+Owner dashboard must show:
+
+- Booking ID
+- Guest
+- Property
+- Dates
+- Guests
+- Amount
+- Platform commission
+- Host earnings
+- Payment status
+- Booking status
+
+Allow owner to:
+
+- Accept where applicable
+- Reject where applicable
+- View booking
+- Contact guest
+
+---
+
+26. REVIEWS
+
+Customers can review a property after an eligible completed/paid stay.
+
+Review fields:
+
+- Rating 1–5
+- Review text
+
+Prevent:
+
+- Duplicate reviews
+- Reviews for properties never booked
+- Reviews before eligible booking status
+
+Show:
+
+- Average rating
+- Total reviews
+- Star distribution
+- Individual reviews
+- Reviewer name
+- Date
+
+Owners can see reviews in their dashboard.
+
+Admins can moderate reviews.
+
+---
+
+27. FAVORITES
+
+Customers can:
+
+- Save property
+- Remove property
+- View saved properties
+
+Use authenticated database storage.
+
+---
+
+28. CONTACT HOST
+
+Create a proper enquiry system.
+
+Customer can submit:
+
+- Name
+- Email
+- Phone
+- Message
+- Property
+
+Store enquiry in database.
+
+Owner dashboard:
+
+Inbox
+
+shows:
+
+- New
+- Read
+- Replied
+- Archived
+
+---
+
+29. LEAD MANAGEMENT
+
+For property sales and land:
+
+Track:
+
+- Lead
+- Customer
+- Property
+- Owner
+- Agent
+- Message
+- Source
+- Status
+- Referral fee
+
+Lead statuses:
+
+- New
+- Contacted
+- Qualified
+- Converted
+- Lost
+
+---
+
+30. ANALYTICS
+
+For eligible plans show:
+
+- Property views
+- Unique visitors where supported
+- Enquiries
+- Bookings
+- Conversion rate
+- Revenue
+- Earnings
+- Promotion performance
+
+Allow date ranges:
+
+- 7 days
+- 30 days
+- 90 days
+- 1 year
+
+Charts should use real database data.
+
+---
+
+31. ADMIN DASHBOARD
+
+Create:
+
+"/admin"
+
+Only users with admin role can access it.
+
+Dashboard metrics:
+
+- Total revenue
+- Revenue today
+- Revenue this month
+- Featured revenue
+- Subscription revenue
+- Booking commission
+- Referral revenue
+- Successful payments
+- Failed payments
+- Pending payments
+- Active subscriptions
+- Featured properties
+- Total properties
+- Total users
+- Owners
+- Agents
+- Customers
+- Bookings
+
+---
+
+32. ADMIN PROPERTY MANAGEMENT
+
+Admin can:
+
+- View properties
+- Search properties
+- Filter properties
+- Feature property
+- Remove promotion
+- Suspend property
+- Delete property
+- View owner
+- View statistics
+
+---
+
+33. ADMIN USER MANAGEMENT
+
+Admin can manage:
+
+- Customers
+- Owners
+- Agents
+- Admins
+
+Show:
+
+- Name
+- Email
+- Role
+- Registration date
+- Properties
+- Bookings
+- Revenue
+
+Allow appropriate role/status management.
+
+---
+
+34. ADMIN PAYMENT MANAGEMENT
+
+Show:
+
+- Payment ID
+- User
+- Property
+- Amount
+- Currency
+- Type
+- Provider
+- Status
+- Date
+
+Filter:
+
+- Successful
+- Failed
+- Pending
+- Refunded
+
+---
+
+35. ADMIN MONETIZATION SETTINGS
+
+Create an editable settings page.
+
+Admin can change:
+
+Promotion prices
+
+- Featured
+- Premium
+- Top Placement
+
+Promotion durations
+
+- Featured days
+- Premium days
+- Top Placement days
+
+Subscription plans
+
+Edit:
+
+- Name
+- Price
+- Duration
+- Listing limit
+- Featured limit
+- Analytics access
+
+Booking commission
+
+Default:
+
+10%
+
+Allow changing it.
+
+All settings must be saved to the database.
+
+---
+
+36. ADMIN REFERRAL FEES
+
+Admin can:
+
+- Create referral fee
+- Edit
+- Mark paid
+- Cancel
+- Add notes
+- View total referral revenue
+
+---
+
+37. COUNTRY SYSTEM
+
+Create a country selector containing all major countries.
+
+Use country flags where appropriate.
+
+Support:
+
+- Kenya
+- Uganda
+- Tanzania
+- Rwanda
+- Nigeria
+- Ghana
+- South Africa
+- Ethiopia
+- United States
+- United Kingdom
+- Canada
+- Australia
+- UAE
+- Saudi Arabia
+- Qatar
+- India
+- China
+- France
+- Germany
+- Italy
+- Spain
+- and other countries.
+
+Do not restrict the marketplace to Kenya.
+
+---
+
+38. MAPS
+
+Use a map integration where possible.
+
+Property map should display:
+
+- Property location
+- Search location
+- Land boundaries where provided
+
+Do not expose unnecessarily precise private residential information publicly.
+
+For land boundary data, allow GeoJSON or coordinates.
+
+---
+
+39. AI FEATURES
+
+Use Gemini or another configured AI provider.
+
+Environment/configuration:
+
+AI_PROVIDER=gemini
+AI_MODEL=gemini-2.5-flash
+AI_API_KEY=server-side-secret
+AI_BASE_URL=provider-base-url
+
+Never expose API keys to browser JavaScript.
+
+AI features:
+
+Generate Description
+
+Input:
+
+- Property type
+- Location
+- Bedrooms
+- Bathrooms
+- Guests
+- Amenities
+- Size
+- Owner notes
+
+Output:
+
+- Professional description
+
+Improve Listing
+
+Rewrite existing description.
+
+Translate
+
+Translate listing into:
+
+- English
+- French
+- Spanish
+- Arabic
+- Swahili
+- Portuguese
+
+Never invent property facts.
+
+---
+
+40. AUTHENTICATION
+
+Implement:
+
+- Registration
+- Login
+- Logout
+- Password reset
+- Protected dashboard
+- Protected admin dashboard
+- Role-based authorization
+
+Use secure authentication.
+
+Never store plaintext passwords.
+
+---
+
+41. DATABASE
+
+Use PostgreSQL.
+
+Tables should include at minimum:
+
+users
+hosts
+properties
+bookings
+favorites
+reviews
+inquiries
+payments
+payouts
+listing_plans
+listing_promotions
+subscriptions
+referral_fees
+property_stats
+availability_blocks
+notifications
+
+Include:
+
+- Foreign keys
+- Indexes
+- Unique constraints
+- Timestamps
+- Appropriate enums/statuses
+
+Use migrations.
+
+Never store secrets in the database unnecessarily.
+
+---
+
+42. PROPERTY STATISTICS
+
+Track:
+
+- Views
+- Enquiries
+- Bookings
+- Favorites
+
+Do not count every API request as a property view.
+
+Use appropriate deduplication where possible.
+
+---
+
+43. NOTIFICATIONS
+
+Create notifications for:
+
+- Booking request
+- Booking confirmation
+- Payment received
+- Payment failed
+- New enquiry
+- New review
+- Promotion activated
+- Promotion expiring
+- Subscription expiring
+
+---
+
+44. EMAIL
+
+Where email service is configured, support:
+
+- Welcome email
+- Booking confirmation
+- Payment receipt
+- Owner booking notification
+- New enquiry
+- Review notification
+- Promotion confirmation
+- Subscription confirmation
+
+Do not make email functionality a reason the core application fails if the email provider is not configured.
+
+---
+
+45. SHARING
+
+Every property should have:
+
+Share
+
+Options:
+
+- WhatsApp
+- Facebook
+- Copy link
+- Native mobile share
+
+Generate canonical URLs.
+
+Example:
+
+/properties/123
+
+---
+
+46. SEO
+
+Every public property should have:
+
+- Unique title
+- Meta description
+- Open Graph title
+- Open Graph image
+- Canonical URL
+
+Generate SEO-friendly property URLs where appropriate.
+
+---
+
+47. MOBILE DESIGN
+
+The application must work properly on:
+
+- Android phones
+- iPhones
+- Tablets
+- Desktop
+- Large screens
+
+Prioritize mobile usability.
+
+Buttons must be large enough to tap.
+
+Forms must work with mobile keyboards.
+
+Navigation should become mobile-friendly.
+
+---
+
+48. ACCESSIBILITY
+
+Implement:
+
+- Proper labels
+- Keyboard navigation
+- Alt text
+- Accessible buttons
+- Focus states
+- Sufficient contrast
+- ARIA where necessary
+
+---
+
+49. ERROR HANDLING
+
+Never show raw server errors to normal users.
+
+Create friendly messages:
+
+- Payment failed
+- Property unavailable
+- Login required
+- Something went wrong
+- Listing saved
+- Booking unavailable
+
+Log technical errors server-side.
+
+---
+
+50. SECURITY
+
+Implement:
+
+- Server-side authorization
+- Input validation
+- Rate limiting where appropriate
+- Secure authentication
+- Stripe webhook signature verification
+- SQL injection protection
+- XSS protection
+- CSRF protection where applicable
+- File type validation
+- File size validation
+- Secure upload handling
+
+Never trust:
+
+- Browser price
+- Browser commission
+- Browser user ID
+- Browser role
+- Browser payment status
+
+---
+
+51. DEMO DATA
+
+Keep useful demo data during development.
+
+Include realistic sample properties:
+
+- Nairobi
+- Mombasa
+- Diani
+- Nairobi apartments
+- Villas
+- Vacation homes
+- Land
+- International properties
+
+Clearly distinguish demo properties from real owner listings.
+
+Do not allow demo data to corrupt financial records.
+
+---
+
+52. DESIGN
+
+Maintain the Global Estates visual identity.
+
+Use:
+
+#0A0F0D
+#141B18
+#1C1C1C
+#222222
+#10B981
+#2EE59D
+#D4AF37
+#F9FAFB
+#E0E0E0
+#9CA3AF
+#2B2B2B
+
+Style:
+
+- Premium
+- Elegant
+- Modern
+- Trustworthy
+- Luxury
+- Minimal
+- Professional
+
+Avoid clutter.
+
+---
+
+53. NAVIGATION
+
+Main navigation:
+
+- Home
+- Rent
+- Vacation
+- Outings
+- Land
+- Buy Property
+- List Your Property
+
+Authenticated:
+
+- Dashboard
+- My Trips
+- Saved
+- Profile
+
+Owner:
+
+- My Properties
+- Bookings
+- Inbox
+- Earnings
+- Analytics
+
+Admin:
+
+- Admin Dashboard
+
+---
+
+54. FOOTER
+
+Footer should contain:
+
+Global Estates
+
+“Extraordinary places. Endless possibilities.”
+
+Links:
+
+- About
+- Contact
+- Help
+- Privacy
+- Terms
+- Cookies
+- List Your Property
+- Careers
+
+Language selector.
+
+Country selector.
+
+---
+
+55. API STRUCTURE
+
+Create clean APIs including:
+
+/api/health
+
+/api/properties
+/api/properties/:id
+
+/api/bookings
+/api/bookings/:id
+
+/api/favorites
+
+/api/reviews
+
+/api/inquiries
+
+/api/owner/dashboard
+/api/owner/properties
+/api/owner/earnings
+
+/api/monetization/plans
+/api/monetization/upgrade
+
+/api/subscriptions
+/api/subscriptions/checkout
+
+/api/admin/dashboard
+/api/admin/settings
+/api/admin/properties
+/api/admin/users
+/api/admin/payments
+
+/api/ai/generate-description
+
+/api/stripe/webhook
+
+Use proper HTTP methods.
+
+---
+
+56. PAYMENT DATABASE
+
+Payments should record:
+
+- User
+- Property
+- Booking
+- Payment type
+- Amount
+- Currency
+- Provider
+- Provider transaction ID
+- Stripe session ID
+- Payment intent
+- Status
+- Metadata
+- Created date
+- Updated date
+
+Use idempotency to prevent duplicate transactions.
+
+---
+
+57. PAYOUT SYSTEM
+
+For bookings:
+
+Booking total
+-
+Global Estates commission
+=
+Host payout
+
+Record:
+
+- Booking
+- Host
+- Amount
+- Currency
+- Status
+- Stripe transfer ID
+- Created date
+
+Payout statuses:
+
+- Pending
+- Processing
+- Paid
+- Failed
+
+If Stripe Connect is configured, support host onboarding and payouts.
+
+Do not pretend a payout was sent if Stripe has not confirmed it.
+
+---
+
+58. ADMIN REFUNDS
+
+Where the payment provider supports it, administrators should be able to initiate refunds.
+
+Record:
+
+- Original payment
+- Refund amount
+- Reason
+- Admin
+- Provider refund ID
+- Status
+- Date
+
+Never delete the original transaction.
+
+---
+
+59. LISTING PLAN ENFORCEMENT
+
+Enforce plan limits on the backend.
+
+Example:
+
+Free = 1 listing
+
+If owner tries to create listing #2:
+
+Show:
+
+Upgrade your plan to add more listings.
+
+Provide upgrade options.
+
+Do not rely on frontend hiding the button.
+
+---
+
+60. PROPERTY STATUS
+
+Support:
+
+draft
+published
+pending
+suspended
+deleted
+
+Only appropriate statuses should appear publicly.
+
+---
+
+61. PROMOTION STATUS
+
+Support:
+
+active
+expired
+cancelled
+pending_payment
+
+Automatically expire promotions.
+
+---
+
+62. BOOKING STATUS
+
+Support:
+
+pending
+confirmed
+paid
+cancelled
+completed
+refunded
+
+Payment status should be separate.
+
+---
+
+63. SEARCH PERFORMANCE
+
+Add database indexes for:
+
+- category
+- country
+- location
+- price
+- listing plan
+- status
+- created_at
+- featured_until
+
+Avoid loading thousands of records into the browser.
+
+Use pagination.
+
+---
+
+64. PAGINATION
+
+Property feed:
+
+- 20–24 properties per page
+
+Support:
+
+- Next
+- Previous
+- Load more
+
+Do not fetch the entire marketplace unnecessarily.
+
+---
+
+65. IMAGE HANDLING
+
+Images should:
+
+- Validate type
+- Validate size
+- Generate safe filenames
+- Store securely
+- Return public URLs
+- Have alt text
+- Support cover image
+- Support ordering
+
+Never allow executable files to be uploaded as images.
+
+---
+
+66. ADMIN SECURITY
+
+Admin routes must verify the authenticated user's role server-side.
+
+Do NOT rely on:
+
+/admin?role=admin
+
+or frontend checks.
+
+---
+
+67. TESTING
+
+Before declaring the app complete, test:
+
+Authentication
+
+- Register
+- Login
+- Logout
+- Protected pages
+
+Listing
+
+- Create property
+- Upload image
+- Add URL image
+- Save property
+- Verify database
+- Verify marketplace feed
+- Verify dashboard
+
+Search
+
+- Search
+- Filter
+- Sort
+- Pagination
+
+Booking
+
+- Select dates
+- Prevent overlap
+- Validate guests
+- Calculate price
+- Calculate commission
+
+Payments
+
+- Promotion checkout
+- Subscription checkout
+- Booking checkout
+- Successful payment
+- Failed payment
+- Cancelled payment
+- Webhook verification
+- Idempotency
+
+Dashboard
+
+- Property appears
+- Bookings appear
+- Earnings appear
+- Reviews appear
+- Analytics appear
+
+Admin
+
+- Admin login
+- Revenue
+- Users
+- Properties
+- Payments
+- Settings
+- Pricing
+- Commission
+
+Mobile
+
+Test:
+
+- Android
+- iPhone
+- Tablet
+- Desktop
+
+---
+
+68. BUTTON AUDIT
+
+Before final delivery, inspect every button.
+
+Every button must either:
+
+- Navigate
+- Submit
+- Open a modal
+- Perform an API action
+- Open a share action
+- Trigger payment
+- Filter/search
+- Log out
+- Save data
+
+There must be NO dead buttons.
+
+---
+
+69. FORM AUDIT
+
+Every form must:
+
+- Validate input
+- Show errors
+- Show loading state
+- Prevent duplicate submission
+- Save correctly
+- Display success message
+- Handle backend errors
+
+---
+
+70. REAL DATA REQUIREMENT
+
+Do not fake:
+
+- Revenue
+- Bookings
+- Reviews
+- Payments
+- User information
+- Property ownership
+- Subscription status
+- Promotion status
+- Analytics
+
+Demo data may be used for marketplace examples, but financial/account data must come from the database.
+
+---
+
+71. PRESERVE EXISTING DATA
+
+If an existing Global Estates project/database is provided:
+
+DO NOT delete:
+
+- Existing users
+- Existing properties
+- Existing demo listings
+- Existing working functionality
+
+Migrate/extend the existing database safely.
+
+---
+
+72. ENVIRONMENT VARIABLES
+
+Create a safe ".env.example".
+
+Include placeholders such as:
+
+DATABASE_URL=
+
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+STRIPE_PUBLISHABLE_KEY=
+
+AI_PROVIDER=gemini
+AI_MODEL=gemini-2.5-flash
+AI_API_KEY=
+AI_BASE_URL=
+
+APP_URL=
+
+Never put real secrets into source code.
+
+---
+
+73. PRODUCTION CONFIGURATION
+
+Prepare the application for deployment.
+
+Provide:
+
+- Production build
+- Environment configuration
+- Database migrations
+- Seed/demo data
+- Error logging
+- Health endpoint
+- README
+- Deployment instructions
+
+The application must be deployable to platforms such as:
+
+- Floot
+- Render
+- Vercel
+- Railway
+- Docker
+- GitHub-based hosting
+
+---
+
+74. HEALTH CHECK
+
+Create:
+
+/api/health
+
+Return safe information such as:
+
+{
+  "status": "ok",
+  "service": "Global Estates"
+}
+
+Never expose secrets.
+
+---
+
+75. FINAL USER EXPERIENCE
+
+A new user should be able to:
+
+1. Open Global Estates.
+2. Search for a property.
+3. Filter results.
+4. Open a listing.
+5. Register.
+6. Save a property.
+7. Book a vacation stay.
+8. Pay securely.
+9. Receive confirmation.
+10. View the booking.
+11. Leave a review after the stay.
+
+An owner should be able to:
+
+1. Register.
+2. List a property.
+3. Upload photos.
+4. Generate an AI description.
+5. Publish the property.
+6. See it immediately in their dashboard.
+7. See it in the marketplace feed.
+8. Receive enquiries.
+9. Receive bookings.
+10. View earnings.
+11. Promote the property.
+12. Upgrade subscription.
+13. Manage availability.
+14. See reviews.
+15. Track analytics.
+
+An administrator should be able to:
+
+1. See platform revenue.
+2. Manage users.
+3. Manage properties.
+4. Manage plans.
+5. Change promotion prices.
+6. Change subscription prices.
+7. Change commission.
+8. Manage payments.
+9. Manage subscriptions.
+10. Manage referrals.
+11. Manage promotions.
+12. Moderate reviews.
+13. Monitor marketplace activity.
+
+---
+
+76. CRITICAL BUILD INSTRUCTION
+
+Do not build only a visual prototype.
+
+Build the complete application including:
+
+- Frontend
+- Backend
+- Database
+- Authentication
+- Authorization
+- Storage
+- Payments
+- Webhooks
+- AI
+- Search
+- Booking
+- Reviews
+- Enquiries
+- Analytics
+- Owner dashboard
+- Admin dashboard
+- Subscriptions
+- Promotions
+- Referral revenue
+- Notifications
+- Mobile responsiveness
+- Security
+- SEO
+- Testing
+
+If a feature requires an external service that is not yet connected, build the complete integration architecture and show a clear configuration state rather than replacing it with fake functionality.
+
+---
+
+77. IMPORTANT PAYMENT RULE
+
+Never mark a payment as successful merely because the user returned to the success page.
+
+Payment confirmation must come from the verified payment provider/webhook.
+
+Never allow users to manipulate:
+
+- price
+- commission
+- payment status
+- user ID
+- owner ID
+- subscription status
+- promotion status
+
+from browser requests.
+
+---
+
+78. IMPORTANT AI RULE
+
+AI must only use facts supplied by the listing owner/database.
+
+Never hallucinate:
+
+- Amenities
+- Distances
+- Views
+- Facilities
+- Prices
+- Legal status
+- Ownership
+- Transport times
+
+---
+
+79. FINAL QA REQUIREMENT
+
+Before saying the application is complete:
+
+1. Run type checking.
+2. Run automated tests.
+3. Test database operations.
+4. Test authentication.
+5. Test listing creation.
+6. Test image uploads.
+7. Test marketplace feed.
+8. Test search.
+9. Test booking.
+10. Test payment checkout.
+11. Test webhook handling.
+12. Test owner dashboard.
+13. Test reviews.
+14. Test admin dashboard.
+15. Test mobile layouts.
+16. Test every important button.
+17. Test empty states.
+18. Test loading states.
+19. Test error states.
+20. Verify there are no console/runtime errors.
+
+If something fails, FIX IT before declaring completion.
+
+Do not claim a feature works unless it has actually been tested.
+
+---
+
+80. FINAL DELIVERABLE
+
+At the end, provide:
+
+Application
+
+A fully functional Global Estates marketplace.
+
+Source
+
+Complete source code.
+
+Database
+
+Complete schema and migrations.
+
+Configuration
+
+".env.example" with no secrets.
+
+Documentation
+
+README with:
+
+- Setup
+- Database
+- Authentication
+- AI configuration
+- Stripe configuration
+- Webhooks
+- Deployment
+- Admin setup
+- Troubleshooting
+
+Deployment
+
+Provide a public deployment URL when deployment is available.
+
+GitHub
+
+Ensure the project can be pushed to GitHub without missing critical files.
+
+Production checklist
+
+Show:
+
+- Database connected
+- Authentication working
+- AI configuration status
+- Payment configuration status
+- Webhook status
+- Storage status
+- Tests
+- Deployment status
+
+Do not fabricate any of these statuses.
+
+---
+
+FINAL COMMAND
+
+Build Global Estates completely.
+
+Use the existing Global Estates project if one already exists.
+
+Preserve existing working functionality and demo data.
+
+Extend the application rather than rebuilding unnecessarily.
+
+Do not stop at mockups.
+
+Do not leave dead buttons.
+
+Do not use fake financial data.
+
+Do not hardcode user names.
+
+Do not expose secrets.
+
+Do not invent property information.
+
+Do not claim success without testing.
+
+Build the application to the point where I can give people one public link and they can register, browse properties, list properties, book, pay, communicate with owners, and use the marketplace normally.
+
+Global Estates — Find Your Place in the World.

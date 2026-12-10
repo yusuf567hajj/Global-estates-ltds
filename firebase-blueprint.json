@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized platform administrator record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account, role, and subscription state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "owner", "agent"] },
+        "country": { "type": "string" },
+        "subscriptionPlanId": { "type": "string", "enum": ["free", "basic", "pro", "agency"] },
+        "subscriptionStatus": { "type": "string", "enum": ["active", "expired", "cancelled"] },
+        "subscriptionStartAt": { "type": "string", "format": "date-time" },
+        "subscriptionExpiresAt": { "type": "string", "format": "date-time" },
+        "preferredLanguage": { "type": "string" },
+        "preferredCurrency": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "email", "role", "country", "subscriptionPlanId", "subscriptionStatus", "preferredLanguage", "preferredCurrency", "createdAt", "updatedAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Marketplace real estate, stay, outing, or land listing.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hostRole": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "propertyType": { "type": "string", "enum": ["House", "Apartment", "Villa", "Hotel", "Cottage", "Land", "Commercial", "Office", "Farm", "Other"] },
+        "category": { "type": "string", "enum": ["Rent", "Vacation", "Outings", "Land", "Buy Property"] },
+        "country": { "type": "string" },
+        "city": { "type": "string" },
+        "location": { "type": "string" },
+        "address": { "type": "string" },
+        "bedrooms": { "type": "integer" },
+        "bathrooms": { "type": "integer" },
+        "guests": { "type": "integer" },
+        "size": { "type": "number" },
+        "sizeUnit": { "type": "string" },
+        "price": { "type": "number" },
+        "currency": { "type": "string" },
+        "amenities": { "type": "array" },
+        "imageUrls": { "type": "array" },
+        "coverImageUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "published", "pending", "suspended", "deleted"] },
+        "promotionPlan": { "type": "string", "enum": ["none", "featured", "premium", "top_placement"] },
+        "promotionStatus": { "type": "string", "enum": ["none", "active", "expired", "cancelled", "pending_payment"] },
+        "promotionExpiresAt": { "type": "string", "format": "date-time" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "landTenure": { "type": "string" },
+        "landTitleRef": { "type": "string" },
+        "landRoadAccess": { "type": "string" },
+        "landUtilities": { "type": "string" },
+        "landBoundaryGeoJson": { "type": "string" },
+        "demoListing": { "type": "boolean" },
+        "viewsCount": { "type": "integer" },
+        "enquiriesCount": { "type": "integer" },
+        "bookingsCount": { "type": "integer" },
+        "favoritesCount": { "type": "integer" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "hostName", "hostRole", "title", "description", "propertyType", "category", "country", "city", "location", "bedrooms", "bathrooms", "guests", "size", "sizeUnit", "price", "currency", "amenities", "imageUrls", "coverImageUrl", "status", "promotionPlan", "promotionStatus", "latitude", "longitude", "demoListing", "viewsCount", "enquiriesCount", "bookingsCount", "favoritesCount", "ratingAvg", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "AvailabilityBlock": {
+      "title": "AvailabilityBlock",
+      "description": "Date range block for bookings or owner unavailability.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "startDateEpoch": { "type": "integer" },
+        "endDateEpoch": { "type": "integer" },
+        "reason": { "type": "string", "enum": ["booked", "owner_blocked"] },
+        "bookingId": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "ownerId", "createdBy", "startDateEpoch", "endDateEpoch", "reason", "createdAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User-saved property snapshot.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "propertyTitle": { "type": "string" },
+        "propertyCity": { "type": "string" },
+        "propertyCountry": { "type": "string" },
+        "propertyCategory": { "type": "string" },
+        "propertyPrice": { "type": "number" },
+        "propertyCurrency": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "propertyId", "propertyTitle", "propertyCity", "propertyCountry", "propertyCategory", "propertyPrice", "propertyCurrency", "coverImage", "createdAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer reservation for a stay or outing.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string" },
+        "propertyTitle": { "type": "string" },
+        "propertyCategory": { "type": "string" },
+        "propertyCoverImage": { "type": "string" },
+        "guestId": { "type": "string" },
+        "guestName": { "type": "string" },
+        "guestEmail": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "checkInEpoch": { "type": "integer" },
+        "checkOutEpoch": { "type": "integer" },
+        "nights": { "type": "integer" },
+        "guestsCount": { "type": "integer" },
+        "nightlyPrice": { "type": "number" },
+        "serviceFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string" },
+        "commissionRate": { "type": "number" },
+        "commissionAmount": { "type": "number" },
+        "hostPayout": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "paid", "cancelled", "completed", "refunded"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "cancelled", "refunded"] },
+        "paymentId": { "type": "string" },
+        "demoBooking": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "propertyTitle", "propertyCategory", "propertyCoverImage", "guestId", "guestName", "guestEmail", "ownerId", "hostName", "checkInEpoch", "checkOutEpoch", "nights", "guestsCount", "nightlyPrice", "serviceFee", "totalAmount", "currency", "commissionRate", "commissionAmount", "hostPayout", "status", "paymentStatus", "demoBooking", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified stay or outing review.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "reviewerName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "moderationStatus": { "type": "string", "enum": ["approved", "flagged", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "bookingId", "reviewerId", "reviewerName", "ownerId", "rating", "comment", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer property enquiry and sales/land lead.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string" },
+        "propertyTitle": { "type": "string" },
+        "propertyCategory": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderEmail": { "type": "string" },
+        "senderPhone": { "type": "string" },
+        "message": { "type": "string" },
+        "source": { "type": "string" },
+        "inboxStatus": { "type": "string", "enum": ["new", "read", "replied", "archived"] },
+        "leadStatus": { "type": "string", "enum": ["new", "contacted", "qualified", "converted", "lost"] },
+        "ownerReply": { "type": "string" },
+        "referralFeeAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "propertyTitle", "propertyCategory", "ownerId", "senderId", "senderName", "senderEmail", "senderPhone", "message", "source", "inboxStatus", "leadStatus", "referralFeeAmount", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment transaction for bookings, promotions, or subscriptions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "propertyTitle": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "paymentType": { "type": "string", "enum": ["booking", "listing_promotion", "subscription"] },
+        "planId": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "platformFee": { "type": "number" },
+        "hostPayout": { "type": "number" },
+        "provider": { "type": "string", "enum": ["stripe", "sandbox_test"] },
+        "sessionId": { "type": "string" },
+        "transactionRef": { "type": "string" },
+        "idempotencyKey": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "paid", "failed", "cancelled", "refunded"] },
+        "refundReason": { "type": "string" },
+        "refundedByAdminId": { "type": "string" },
+        "demoPayment": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "paymentType", "amount", "currency", "platformFee", "hostPayout", "provider", "sessionId", "transactionRef", "idempotencyKey", "status", "demoPayment", "createdAt", "updatedAt"]
+    },
+    "Payout": {
+      "title": "Payout",
+      "description": "Host payout ledger for completed bookings.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "paymentId": { "type": "string" },
+        "hostId": { "type": "string" },
+        "guestId": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "processing", "paid", "failed"] },
+        "stripeTransferId": { "type": "string" },
+        "demoPayout": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "paymentId", "hostId", "guestId", "amount", "currency", "status", "demoPayout", "createdAt", "updatedAt"]
+    },
+    "MonetizationSettings": {
+      "title": "MonetizationSettings",
+      "description": "Admin-configurable promotion pricing, subscription limits, and booking commission.",
+      "type": "object",
+      "properties": {
+        "commissionPercent": { "type": "number" },
+        "featuredPrice": { "type": "number" },
+        "featuredDays": { "type": "integer" },
+        "featuredActive": { "type": "boolean" },
+        "premiumPrice": { "type": "number" },
+        "premiumDays": { "type": "integer" },
+        "premiumActive": { "type": "boolean" },
+        "topPlacementPrice": { "type": "number" },
+        "topPlacementDays": { "type": "integer" },
+        "topPlacementActive": { "type": "boolean" },
+        "freePrice": { "type": "number" },
+        "freeListingLimit": { "type": "integer" },
+        "freeFeaturedLimit": { "type": "integer" },
+        "basicPrice": { "type": "number" },
+        "basicListingLimit": { "type": "integer" },
+        "basicFeaturedLimit": { "type": "integer" },
+        "proPrice": { "type": "number" },
+        "proListingLimit": { "type": "integer" },
+        "proFeaturedLimit": { "type": "integer" },
+        "agencyPrice": { "type": "number" },
+        "agencyListingLimit": { "type": "integer" },
+        "agencyFeaturedLimit": { "type": "integer" },
+        "currency": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commissionPercent", "featuredPrice", "featuredDays", "featuredActive", "premiumPrice", "premiumDays", "premiumActive", "topPlacementPrice", "topPlacementDays", "topPlacementActive", "freePrice", "freeListingLimit", "freeFeaturedLimit", "basicPrice", "basicListingLimit", "basicFeaturedLimit", "proPrice", "proListingLimit", "proFeaturedLimit", "agencyPrice", "agencyListingLimit", "agencyFeaturedLimit", "currency", "updatedAt"]
+    },
+    "ReferralFee": {
+      "title": "ReferralFee",
+      "description": "Admin-tracked referral fee for land and property sale leads.",
+      "type": "object",
+      "properties": {
+        "leadId": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "propertyTitle": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "customerName": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "paid", "cancelled"] },
+        "notes": { "type": "string" },
+        "paidAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["leadId", "propertyId", "propertyTitle", "ownerId", "ownerName", "customerName", "amount", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User activity notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "targetId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actorId", "type", "title", "body", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Administrator allowlist."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, active role, and subscription status."
+    },
+    "/users/{userId}/favorites/{propertyId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "Saved properties for a user."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notification feed."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Global Estates marketplace properties."
+    },
+    "/properties/{propertyId}/availability/{blockId}": {
+      "schema": { "$ref": "#/entities/AvailabilityBlock" },
+      "description": "Unavailable or booked date ranges for a property."
+    },
+    "/properties/{propertyId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified booking reviews for a property."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Vacation and outing bookings."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Property enquiries and sales/land leads."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Idempotent payment ledger."
+    },
+    "/payouts/{payoutId}": {
+      "schema": { "$ref": "#/entities/Payout" },
+      "description": "Host payout ledger."
+    },
+    "/monetization_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/MonetizationSettings" },
+      "description": "Platform monetization settings."
+    },
+    "/referral_fees/{referralId}": {
+      "schema": { "$ref": "#/entities/ReferralFee" },
+      "description": "Admin-managed referral fee ledger."
+    }
+  }
+}
